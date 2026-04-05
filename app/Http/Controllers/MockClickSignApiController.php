@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class MockClickSignController extends Controller
+class MockClickSignApiController extends Controller
 {
     private static array $documents = [];
     private static array $signers = [];
