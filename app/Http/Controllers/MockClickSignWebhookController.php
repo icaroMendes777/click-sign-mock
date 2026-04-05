@@ -70,4 +70,22 @@ class MockClickSignWebhookController extends Controller
             'response_body' => $response->json(),
         ]);
     }
+
+    public function generateSignWebhookPayload(Request $request)
+    {
+        $payload = $request['payload'];
+
+        $secret = env('CLICKSIGN_HMAC_SECRET');
+
+        $body = json_encode($payload);
+
+        $hash = hash_hmac('sha256', $body, $secret);
+        $header = "sha256={$hash}";
+
+        return response()->json([
+            'sent_payload' => $payload,
+            'hmac' => $header,
+            'using secret' => $secret
+        ]);
+    }
 }
